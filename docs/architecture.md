@@ -11,7 +11,7 @@
   - Proxy reverso
   - Roteamento de requisições
 - **Rotas:**
-  - `/` → Frontend (porta 3000)
+  - `/` → Frontend (porta 8080)
   - `/api/*` → Backend (porta 5000)
 - **Volumes:**
   - `nginx.conf` (configuração)

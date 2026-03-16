@@ -1,18 +1,21 @@
 # Documentação da API
 
 ## Base URL
+
 ```
-http://localhost/api
+http://localhost:8080/api
 ```
 
 ## Endpoints
 
 ### Health Check
+
 Verifica se a API está funcionando.
 
 **Endpoint:** `GET /health`
 
 **Resposta:**
+
 ```json
 {
   "status": "healthy"
@@ -22,11 +25,13 @@ Verifica se a API está funcionando.
 ---
 
 ### Listar Todos os Posts
+
 Retorna todos os posts do blog ordenados por data de criação (mais recentes primeiro).
 
 **Endpoint:** `GET /api/posts`
 
 **Resposta:**
+
 ```json
 [
   {
@@ -43,14 +48,17 @@ Retorna todos os posts do blog ordenados por data de criação (mais recentes pr
 ---
 
 ### Obter Post Específico
+
 Retorna um post específico pelo ID.
 
 **Endpoint:** `GET /api/posts/:id`
 
 **Parâmetros:**
+
 - `id` (path) - ID do post
 
 **Resposta de Sucesso:**
+
 ```json
 {
   "id": 1,
@@ -63,6 +71,7 @@ Retorna um post específico pelo ID.
 ```
 
 **Resposta de Erro (404):**
+
 ```json
 {
   "error": "Post não encontrado"
@@ -72,16 +81,19 @@ Retorna um post específico pelo ID.
 ---
 
 ### Criar Novo Post
+
 Cria um novo post no blog.
 
 **Endpoint:** `POST /api/posts`
 
 **Headers:**
+
 ```
 Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "title": "Título do Post",
@@ -91,6 +103,7 @@ Content-Type: application/json
 ```
 
 **Resposta de Sucesso (201):**
+
 ```json
 {
   "id": 4,
@@ -99,6 +112,7 @@ Content-Type: application/json
 ```
 
 **Resposta de Erro (400):**
+
 ```json
 {
   "error": "Dados incompletos"
@@ -108,19 +122,23 @@ Content-Type: application/json
 ---
 
 ### Atualizar Post
+
 Atualiza um post existente.
 
 **Endpoint:** `PUT /api/posts/:id`
 
 **Parâmetros:**
+
 - `id` (path) - ID do post
 
 **Headers:**
+
 ```
 Content-Type: application/json
 ```
 
 **Body (todos os campos são opcionais):**
+
 ```json
 {
   "title": "Novo Título",
@@ -130,6 +148,7 @@ Content-Type: application/json
 ```
 
 **Resposta de Sucesso:**
+
 ```json
 {
   "message": "Post atualizado com sucesso"
@@ -137,6 +156,7 @@ Content-Type: application/json
 ```
 
 **Resposta de Erro (404):**
+
 ```json
 {
   "error": "Post não encontrado"
@@ -146,14 +166,17 @@ Content-Type: application/json
 ---
 
 ### Deletar Post
+
 Remove um post do blog.
 
 **Endpoint:** `DELETE /api/posts/:id`
 
 **Parâmetros:**
+
 - `id` (path) - ID do post
 
 **Resposta de Sucesso:**
+
 ```json
 {
   "message": "Post deletado com sucesso"
@@ -161,6 +184,7 @@ Remove um post do blog.
 ```
 
 **Resposta de Erro (404):**
+
 ```json
 {
   "error": "Post não encontrado"
@@ -182,11 +206,13 @@ Remove um post do blog.
 ### cURL
 
 **Listar posts:**
+
 ```bash
 curl http://localhost/api/posts
 ```
 
 **Criar post:**
+
 ```bash
 curl -X POST http://localhost/api/posts \
   -H "Content-Type: application/json" \
@@ -194,6 +220,7 @@ curl -X POST http://localhost/api/posts \
 ```
 
 **Deletar post:**
+
 ```bash
 curl -X DELETE http://localhost/api/posts/1
 ```
